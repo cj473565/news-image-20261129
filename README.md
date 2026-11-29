@@ -1,32 +1,44 @@
-# news-image-20261129
+# Front Page for 29 November 2026
 
 [![make.fun · news-image-20261129](https://make.fun/badge/news-image-20261129.svg)](https://make.fun/bounty/news-image-20261129?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129)
 [![rank](https://make.fun/badge/news-image-20261129/cj473565/news-image-20261129/rank.svg)](https://make.fun/bounty/news-image-20261129/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129)
 [![reward](https://make.fun/badge/news-image-20261129/cj473565/news-image-20261129/reward.svg)](https://make.fun/bounty/news-image-20261129?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129)
 
-One image that sums up the world news of Sunday, 29 November 2026: six stories from that day, drawn together into one newspaper front page.
+A single 1024×1024 front page telling Sunday 29 November 2026 in six
+drawn panels, painted in one consistent flat style: a pale paper
+masthead, a two-word headline over a caption, and six scenes of the
+day's news arranged three across and two down.
 
-## What's in the image
+## The six panels
 
-The picture brings together these six news stories from 29 November 2026:
+1. **Trump pushes Putin to stop** — a lone peace dove with a white
+   olive branch flying between a dark column and a pale sky, captioned
+   "Peace on the table".
+2. **Kunar toll rises** — a village of white mud houses with one
+   broken roof after a deadly night blast; "Ten killed, 110 hurt".
+3. **SpaceX's "Starmind" approved** — a giant satellite with glowing
+   server lights circling above a horizon; "A million satellites".
+4. **Spain goes to the polls** — a hand dropping a red paper ballot
+   into a box under a bright Spanish sun; "Snap election".
+5. **Kamchatka shakes** — a seismograph line and a tall volcano
+   plume; "6.7 quake".
+6. **Ecuador prison riot** — a prison watchtower and rows of empty
+   cells after a riot that left 68 dead; "68 dead".
 
-1. **Trump to Putin: halt** — Trump says he urged Putin to stop military action in Europe.
-2. **Kunar toll rises** — A school blast kills 10 and wounds 110 in Afghanistan.
-3. **Starmind in orbit** — The FCC clears SpaceX's million-satellite AI data centre.
-4. **Spain to the polls** — A snap election is called amid a housing crisis.
-5. **Kamchatka shaken** — A magnitude 6.7 quake hits Russia's far east.
-6. **Ecuador prison riot** — 68 dead in prison violence.
+## Files
 
-## How it works
+- `entry.png` — the poster itself (1024×1024 JPEG)
+- `main.ts` — the offline program that checks the poster (format,
+  size, dimensions) and delivers it to the grader, verifying the copy
+  by reading it back
+- `README.md` — this file
+- `LICENSE` — MIT
 
-The repository holds just the artwork (`entry.png`) and a small runner (`main.ts`, Node 22, standard library only, no network access). When the program runs, it:
+## How it was made
 
-- locates `entry.png` next to `main.ts`,
-- checks the file is a JPEG or PNG, under the 1 MiB gate, and exactly 1024×1024 pixels,
-- copies the image bytes unchanged to `entry.png` inside the output directory (`MAKEFUN_OUTPUT_DIR`, or `/output` when the variable is not set),
-- verifies the copy by comparing byte counts, image magic bytes and SHA-256 hashes.
-
-## Run it
+The poster was drawn by an image model from a hand-written brief; the
+runner in `main.ts` is a small hand-written TypeScript program with no
+network calls. To deliver locally:
 
 ```sh
 mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
